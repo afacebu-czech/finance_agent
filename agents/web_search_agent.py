@@ -3,9 +3,12 @@ from agno.agent import Agent
 from agno.models.groq import Groq
 from agno.tools.duckduckgo import DuckDuckGoTools
 from agno.tools.newspaper4k import Newspaper4kTools
+from ..config import Config
+
+GROQ_LLM_MODEL=Config.GROQ_LLM_MODEL
 
 research_agent = Agent(
-    model=Groq(id="llama3-70b-8192"),
+    model=Groq(id=GROQ_LLM_MODEL),
     tools=[DuckDuckGoTools(), Newspaper4kTools()],
     description=dedent("""\
         You are an elite research analyst in the financial services domain.
@@ -86,9 +89,16 @@ research_agent = Agent(
         Last Updated: {current_time}\
     """),
     markdown=True,
-    read_tool_call_history=True,
     add_datetime_to_context=True,
 )
 
-research_agent.print_response("Analyze the current state and future implications \
-                              of artificial intelligence in Finance",stream=True,)
+#################### TEST ############################
+def test():
+    from dotenv import load_dotenv
+    load_dotenv()
+
+    research_agent.print_response("Analyze the current state and future implications of artificial intelligence in Finance",stream=True,)
+    # research_agent.print_response("Applications of Gen AI in Financial Services",stream=True,)
+    # research_agent.print_response("AI agentsin Financial Services",stream=True,)
+    
+# test()
